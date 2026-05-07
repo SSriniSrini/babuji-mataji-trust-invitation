@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathaji Babuji UK - Event Invitation v3</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #fdf6e3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .controls {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 100;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            background-color: #b33939;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #ff5252; }
+        
+        .flyer-container {
+            width: 850px;
+            background-color: #fff;
+            border: 12px double #b33939;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .top-banner {
+            background-color: #ffd93d;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+            color: #b33939;
+            font-size: 20px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border: 1px solid #ffb142;
+        }
+
+        /* Natural Flower Decoration */
+        .flower-decor {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            z-index: 5;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+        .f-tl { top: 10px; left: 10px; }
+        .f-tr { top: 10px; right: 10px; }
+        .f-bl { bottom: 10px; left: 10px; }
+        .f-br { bottom: 10px; right: 10px; }
+
+        .header-visuals {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .guru-frame {
+            text-align: center;
+            width: 200px;
+        }
+        .guru-img {
+            width: 160px;
+            height: 190px;
+            object-fit: cover;
+            border: 4px solid #ffb142;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .emblem-img {
+            width: 140px;
+            height: 140px;
+        }
+        .guru-name {
+            font-size: 13px;
+            font-weight: bold;
+            color: #b33939;
+            margin-top: 8px;
+            line-height: 1.3;
+        }
+
+        .shloka-section {
+            text-align: center;
+            color: #d63031;
+            font-weight: bold;
+            font-size: 17px;
+            margin: 20px 0;
+            padding: 10px;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .left-col {
+            border-right: 2px solid #f1f2f6;
+            padding-right: 20px;
+        }
+
+        h3 {
+            color: #b33939;
+            border-bottom: 2px solid #ffd93d;
+            padding-bottom: 5px;
+            font-variant: small-caps;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .info-p, .key-points-list {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #2f3542;
+            text-align: justify;
+            margin: 0;
+        }
+
+        .key-points-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .key-points-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        .key-points-list li::before {
+            content: "➔";
+            position: absolute;
+            left: 0;
+            color: #b33939;
+            font-weight: bold;
+        }
+
+        .programme-list {
+            list-style: none;
+            padding: 0;
+        }
+        .programme-item {
+            display: flex;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .prog-time {
+            font-weight: bold;
+            color: #b33939;
+            min-width: 85px;
+        }
+
+        .footer-area {
+            margin-top: 30px;
+            text-align: center;
+            border-top: 2px dashed #ffb142;
+            padding-top: 20px;
+        }
+        .barcode-box {
+            display: inline-block;
+            text-align: center;
+        }
+        .barcode-img {
+            width: 110px;
+            height: 110px;
+            border: 1px solid #ddd;
+            padding: 5px;
+        }
+        .links {
+            font-size: 13px;
+            margin-top: 15px;
+            color: #b33939;
+        }
+        .links a { color: #0984e3; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="controls" data-html2canvas-ignore="true">
+        <button onclick="exportPDF()">Download PDF</button>
+        <button onclick="exportJPG()">Download Image</button>
+    </div>
+
+    <div class="flyer-container" id="flyer">
+        <img src="https://cdn-icons-png.flaticon.com/512/346/346167.png" class="flower-decor f-tl">
+        <img src="https://cdn-icons-png.flaticon.com/512/346/346167.png" class="flower-decor f-tr">
+        <img src="https://cdn-icons-png.flaticon.com/512/346/346167.png" class="flower-decor f-bl">
+        <img src="https://cdn-icons-png.flaticon.com/512/346/346167.png" class="flower-decor f-br">
+
+        <div class="top-banner">OM SRI GURUBYOH NAMAH</div>
+
+        <div class="header-visuals">
+            <div class="guru-frame">
+                <img src="babuji.jpg" class="guru-img" alt="Sri Babuji">
+                <div class="guru-name">Samartha Sadguru<br>Sri Sri Sri Hanumath Kali Vara Prasad Babuji Maharaj</div>
+            </div>
+            
+            <img src="logo-new.webp" class="emblem-img" alt="Center Emblem">
+
+            <div class="guru-frame">
+                <img src="mataji.jfif" class="guru-img" alt="Sri Mathaji">
+                <div class="guru-name">Ashramadhipathi<br>Yogini Sri Chandra Kali Prasada Mathaji</div>
+            </div>
+        </div>
+
+        <div class="shloka-section">
+            SADHUNAM DARSHANAM PUNYAM TIRTHA BHUTA HI SADHAVAH |<br>
+            TIRTHAM PHALATI KALENA SADYAH SADHU SAMAGAMAH ||
+        </div>
+
+        <div class="content-grid">
+            <div class="left-col">
+                <h3 style="margin-top: 0;">The Spiritual Mission</h3>
+                <div class="info-p">
+                    <strong>SRI SRI SRI HANUMATH KALI VARA PRASADA BABU SPIRITUAL CENTER CIC</strong> (Reg: 15821088) is dedicated to inner well-being and community harmony. 
+                    Affiliated with a global spiritual university, we have served the UK since 2009.
+                </div>
+                
+                <h3>Key Event Points</h3>
+                <ul class="key-points-list">
+                    <li>Open to All – No restrictions on Caste, Creed, or Religion.</li>
+                    <li>No Participation Fee.</li>
+                    <li>Puja items provided by volunteers.</li>
+                    <li>Pre-registration is essential via QR or Link.</li>
+                </ul>
+
+                <h3>Venue & Details</h3>
+                <div class="info-p">
+                    <strong>Location:</strong> SHKVPB Spiritual Center, UK<br>
+                    <strong>Date:</strong> Saturday, May 23, 2026<br>
+                    <strong>Time:</strong> Please arrive by 10:00 AM.
+                </div>
+            </div>
+
+            <div class="right-col">
+                <h3 style="margin-top: 0;">Programme Details</h3>
+                <ul class="programme-list">
+                    <li class="programme-item">
+                        <span class="prog-time">10:00 AM</span>
+                        <span>Arrival & Setup for Puja</span>
+                    </li>
+                    <li class="programme-item">
+                        <span class="prog-time">10:30 AM</span>
+                        <span>Sri Satyanarayana Puja & Lalitha Sahasranama Kumkuma Puja</span>
+                    </li>
+                    <li class="programme-item">
+                        <span class="prog-time">12:30 PM</span>
+                        <span>Spiritual Discourse by Poojya Sri Mathaji</span>
+                    </li>
+                    <li class="programme-item">
+                        <span class="prog-time">01:30 PM</span>
+                        <span>Maha Prasadam (Lunch)</span>
+                    </li>
+                </ul>
+
+                <div class="barcode-box">
+                    <div style="font-weight: bold; margin-bottom: 5px; color: #b33939;">Scan to Register</div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" class="barcode-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-area">
+            <div class="links">
+                Visit Us: <a href="https://mathajibabujiuk.org/">mathajibabujiuk.org</a> | 
+                India: <a href="https://mathaji-babuji.org/">mathaji-babuji.org</a>
+            </div>
+            <p style="font-size: 12px; margin-top: 10px; color: #7f8c8d;">Let us embark on this divine journey together and serve humanity!</p>
+        </div>
+    </div>
+
+    <script>
+        function exportPDF() {
+            const element = document.getElementById('flyer');
+            const opt = {
+                margin: 0,
+                filename: 'Mathaji_Babuji_Invitation_v3.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function exportJPG() {
+            const element = document.getElementById('flyer');
+            html2canvas(element, { scale: 2, useCORS: true }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Mathaji_Babuji_Invitation_v3.jpg';
+                link.href = canvas.toDataURL('image/jpeg', 0.95);
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
